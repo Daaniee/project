@@ -1,0 +1,253 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <title>GradPredict</title>
+  <!-- Bootstrap CSS -->
+  <link href="https://cdn.jsdelivr.net/npm/bootstrap@5.3.2/dist/css/bootstrap.min.css" rel="stylesheet">
+  <link rel="stylesheet" href="https://cdn.jsdelivr.net/npm/bootstrap-icons@1.11.1/font/bootstrap-icons.css">
+  <!-- Google Font -->
+  <link href="https://fonts.googleapis.com/css2?family=Poppins:wght@400;500;600&display=swap" rel="stylesheet">
+  <script src="https://cdn.jsdelivr.net/npm/sweetalert2@11"></script>
+
+  <style>
+    body {
+      min-height: 100vh;
+      display: flex;
+      align-items: center;
+      justify-content: center;
+      font-family: 'Poppins', sans-serif;
+      background: linear-gradient(to bottom right, #f0fdf4, #ffffff, #f0fdf4);
+
+    }
+    .logo-box {
+      margin: 0 auto 20px auto;
+      display: flex;
+      align-items: center;
+      justify-content: center;
+      width: 90px;
+      height: 90px;
+      border-radius: 20px;
+      background: linear-gradient(to bottom right, #22c55e, #16a34a);
+box-shadow: 0 4px 12px #bbf7d0;
+
+    }
+    .logo-box i {
+      font-size: 2.8rem;
+      color: #fff;
+    }
+    .card {
+      max-width: 420px;
+      width: 100%;
+      border-radius: 16px;
+      box-shadow: 0 4px 12px rgba(0,0,0,0.1);
+      background: #fff;
+    }
+    .btn-toggle {
+      width: 50%;
+      border-radius: 8px 8px 0 0;
+      font-weight: 500;
+      font-size: 1rem;
+    }
+    .btn-toggle.active {
+    background-color: #16a34a; /* green-600 */ 
+    color: #ffffff; /* white text */ 
+    box-shadow: 0 4px 6px #bbf7d0; /* green-200 shadow */
+    }
+    .btn-toggle.inactive {
+      background-color: #fff;
+      border: 1px solid #dee2e6;
+      color: #000;
+    }
+    .form-label {
+      font-weight: 500;
+      font-size: 0.95rem;
+    }
+    .btn-success {
+      background: linear-gradient(to right, #22c55e, #16a34a); color: #ffffff; box-shadow: 0 4px 6px #bbf7d0;
+      border: none;
+    }
+    .btn-success:hover {
+      background: linear-gradient(to right, #16a34a, #15803d);
+    }
+    h3 {
+      font-weight: 600;
+      font-size: 1.5rem;
+    }
+    .info-box {
+      border-radius: 8px;
+      padding: 12px;
+      margin-top: 15px;
+      font-size: 0.9rem;
+      text-align: center;
+    }
+  </style>
+</head>
+
+<body>
+<div>
+  <!-- Centered Logo -->
+  <div class="logo-box">
+    <i class="bi bi-mortarboard-fill"></i>
+  </div>
+  <h3 class="text-center mb-2">GradPredict</h3>
+  <p class="text-center text-muted mb-4">Your intelligent academic companion</p>
+
+  <div class="card p-4">
+    <!-- Toggle Buttons -->
+    <div class="d-flex mb-3">
+      <button class="btn btn-toggle active" id="loginBtn">Login</button>
+      <button class="btn btn-toggle inactive" id="signupBtn">Sign Up</button>
+    </div>
+
+    <!-- Forms -->
+    <div id="loginForm">
+      <form id="loginFormElement">
+        <div class="mb-3">
+          <label for="matricLogin" class="form-label">Matric Number</label>
+          <input type="text" class="form-control" id="matricLogin" placeholder="e.g., 2020/12345" required>
+        </div>
+        <div class="mb-3">
+          <label for="passwordLogin" class="form-label">Password</label>
+          <input type="password" class="form-control" id="passwordLogin" required>
+        </div>
+        <button type="submit" class="btn btn-success w-100">Login</button>
+      </form>
+    </div>
+
+    <div id="signupForm" style="display:none;">
+      <form id="signupFormElement">
+        <div class="mb-3">
+          <label for="firstName" class="form-label">First Name</label>
+          <input type="text" class="form-control" id="firstName" placeholder="Enter your first name" required>
+        </div>
+        <div class="mb-3">
+          <label for="lastName" class="form-label">Last Name</label>
+          <input type="text" class="form-control" id="lastName" placeholder="Enter your last name" required>
+        </div>
+
+        <div class="mb-3">
+          <label for="matricSignup" class="form-label">Matric Number</label>
+          <input type="text" class="form-control" id="matricSignup" placeholder="e.g., 2020/12345" required>
+        </div>
+        <div class="mb-3">
+          <label for="passwordSignup" class="form-label">Password</label>
+          <input type="password" class="form-control" id="passwordSignup" required>
+        </div>
+        <button type="submit" class="btn btn-success w-100">Create Account</button>
+      </form>
+    </div>
+
+    <!-- Info Box -->
+    <div class="info-box bg-light text-success mt-3">
+      📘 Your journey matters. We provide insights and guidance to help you succeed.
+    </div>
+    
+  </div>
+  <p class="text-center text-muted mt-2">
+      Predictions are assistive insights for academic planning.
+    </p>
+</div>
+
+<!-- Bootstrap JS -->
+<script src="https://cdn.jsdelivr.net/npm/bootstrap@5.3.2/dist/js/bootstrap.bundle.min.js"></script>
+<script>
+  const loginBtn = document.getElementById('loginBtn');
+  const signupBtn = document.getElementById('signupBtn');
+  const loginForm = document.getElementById('loginForm');
+  const signupForm = document.getElementById('signupForm');
+
+  loginBtn.addEventListener('click', () => {
+    loginForm.style.display = 'block';
+    signupForm.style.display = 'none';
+    loginBtn.classList.add('active');
+    loginBtn.classList.remove('inactive');
+    signupBtn.classList.add('inactive');
+    signupBtn.classList.remove('active');
+  });
+
+  signupBtn.addEventListener('click', () => {
+    loginForm.style.display = 'none';
+    signupForm.style.display = 'block';
+    signupBtn.classList.add('active');
+    signupBtn.classList.remove('inactive');
+    loginBtn.classList.add('inactive');
+    loginBtn.classList.remove('active');
+  });
+</script>
+<script>
+  const API_BASE = "http://gradpredict.runasp.net/api";
+
+  const loginFormElement = document.getElementById('loginFormElement');
+  const signupFormElement = document.getElementById('signupFormElement');
+
+  // Handle Login
+loginFormElement.addEventListener('submit', async (e) => {
+  e.preventDefault();
+  const matricNumber = document.getElementById('matricLogin').value;
+  const password = document.getElementById('passwordLogin').value;
+  try {
+    const response = await fetch(`${API_BASE}/Student/login`, {
+      method: 'POST',
+      headers: { 'Content-Type': 'application/json' },
+      body: JSON.stringify({ matricNumber, password })
+    });
+    const data = await response.json();
+    if (response.ok) {
+      // ✅ Store student info in sessionStorage
+      sessionStorage.setItem("studentId", data.studentId);
+      sessionStorage.setItem("firstName", data.firstName);
+      sessionStorage.setItem("loginMessage", data.Message);
+      // SweetAlert success popup 
+      Swal.fire({ 
+        icon: 'success', 
+        title: 'Login Successful', 
+        text: `Welcome ${data.firstName}!`, 
+        confirmButtonColor: '#16a34a' });
+      // Example: redirect to dashboard
+      window.location.href = "/dashboard.html";
+    } else {
+      Swal.fire({ icon: 'error', title: 'Login Failed', text: data || 'Invalid matric number or password', confirmButtonColor: '#d33' });
+    }
+  } catch (err) {
+    console.error(err);
+    alert("Error connecting to server");
+  }
+});
+
+
+  // Handle Sign Up
+  signupFormElement.addEventListener('submit', async (e) => {
+  e.preventDefault();
+  const firstName = document.getElementById('firstName').value;
+  const lastName = document.getElementById('lastName').value;
+  const matricNumber = document.getElementById('matricSignup').value;
+  const password = document.getElementById('passwordSignup').value;
+
+  try {
+    const response = await fetch(`${API_BASE}/Student/register`, {
+      method: 'POST',
+      headers: { 'Content-Type': 'application/json' },
+      body: JSON.stringify({ firstName, lastName, matricNumber, password })
+    });
+    const data = await response.json();
+    if (response.ok) {
+      sessionStorage.setItem("studentId", data.studentId);
+      sessionStorage.setItem("firstName", data.firstName);
+      sessionStorage.setItem("lastName", data.lastName);
+      Swal.fire({ icon: 'success', title: 'Account Created', text: `Welcome ${data.firstName}! Your account has been created.`, confirmButtonColor: '#16a34a' });
+      window.location.href = "/dashboard.html";
+    } else {
+      Swal.fire({ icon: 'error', title: 'Sign Up Failed', text: data || 'Unable to create account', confirmButtonColor: '#d33' });
+    }
+  } catch (err) {
+    console.error(err);
+    Swal.fire({ icon: 'error', title: 'Connection Error', text: 'Unable to connect to the server. Please try again later.', confirmButtonColor: '#d33' });
+  }
+});
+
+</script>
+
+</body>
+</html>

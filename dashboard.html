@@ -1,0 +1,1047 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8">
+  <title>GradPredict Dashboard</title>
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <!-- Bootstrap -->
+  <link href="https://cdn.jsdelivr.net/npm/bootstrap@5.3.2/dist/css/bootstrap.min.css" rel="stylesheet">
+  <!-- Icons -->
+  <link rel="stylesheet" href="https://cdn.jsdelivr.net/npm/bootstrap-icons@1.11.1/font/bootstrap-icons.css">
+  <!-- Google Font -->
+  <link href="https://fonts.googleapis.com/css2?family=Poppins:wght@400;500;600&display=swap" rel="stylesheet">
+  <link rel="stylesheet" href="dashboard.css">
+  <!-- Chart.js -->
+  <script src="https://cdn.jsdelivr.net/npm/chart.js"></script>
+  <!-- SweetAlert2 -->
+  <script src="https://cdn.jsdelivr.net/npm/sweetalert2@11"></script>
+</head>
+<body>
+  <!-- Mobile Header -->
+<div class="mobile-header d-md-none">
+  <button id="menuToggle" class="btn btn-success">
+    <i class="bi bi-list fs-4"></i>
+  </button>
+  <span class="fw-bold ms-3">GradPredict</span>
+</div>
+
+  <!-- Sidebar -->
+  <div class="sidebar">
+
+  <!-- TOP -->
+  <div class="sidebar-top">
+    <h4><i class="bi bi-mortarboard-fill"></i> GradPredict</h4>
+    <p class="sidebar-subtitle">Academic Insights</p>
+
+    <ul class="nav flex-column mt-4">
+      <li class="nav-item">
+        <a class="nav-link active" href="#" data-target="dashboard">
+          <i class="bi bi-grid-fill"></i> Dashboard
+        </a>
+      </li>
+
+      <li class="nav-item">
+        <a class="nav-link" href="#" data-target="uploadResults">
+          <i class="bi bi-upload"></i> Upload Results
+        </a>
+      </li>
+
+      <li class="nav-item">
+        <a class="nav-link" href="#" data-target="prediction">
+          <i class="bi bi-bar-chart"></i> Prediction
+        </a>
+      </li>
+
+      <li class="nav-item">
+        <a class="nav-link" href="#" data-target="riskAssessment">
+          <i class="bi bi-shield-check"></i> Risk Assessment
+        </a>
+      </li>
+    </ul>
+    
+
+  </div>
+
+    <!-- BOTTOM LOGOUT -->
+  <div class="sidebar-bottom">
+    <a href="#" id="logoutBtn" class="logout-link">
+      <i class="bi bi-box-arrow-right"></i>
+      <span>Logout</span>
+    </a>
+  </div>
+
+</div>
+
+
+  <!-- Main Content -->
+  <div class="main-content">
+    <h2 id="sectionTitle" class="fw-bold mb-4">Dashboard</h2>
+
+    <!-- Dashboard Panel -->
+    <section id="dashboard" class="content-panel active">
+      <h2 id="studentName" class="fw-bold mb-4">Welcome, Student</h2>
+      <div class="row g-4">
+  <div class="col-6 col-md-3">
+    <div class="card p-3 stat-card">
+      <i class="bi bi-book"></i>
+      <h6>Current</h6>
+      <p id="cgpa" class="stat-value">--</p>
+      <small>Current CGPA</small>
+    </div>
+  </div>
+
+  <div class="col-6 col-md-3">
+    <div class="card p-3 stat-card">
+      <i class="bi bi-award"></i>
+      <h6>Predicted</h6>
+      <p id="graduationClass" class="stat-value">--</p>
+      <small>Graduation Class</small>
+    </div>
+  </div>
+
+  <div class="col-6 col-md-3">
+    <div class="card p-3 stat-card">
+      <i class="bi bi-exclamation-triangle"></i>
+      <h6>Risk</h6>
+      <p id="riskLevel" class="stat-value">--</p>
+      <small>Academic Risk</small>
+    </div>
+  </div>
+
+  <div class="col-6 col-md-3">
+    <div class="card p-3 stat-card">
+      <i class="bi bi-graph-up-arrow"></i>
+      <h6>Trend</h6>
+      <p id="trend" class="stat-value">--</p>
+      <small>Performance Trend</small>
+    </div>
+  </div>
+</div>
+
+      <div class="card mt-4 p-3"><h5>GPA Progression</h5><canvas id="gpaChart"></canvas></div>
+      <div class="row g-4 mt-4 flex-nowrap overflow-auto feature-row">
+  <div class="col-10 col-md-4">
+    <div class="card p-4 feature-card h-100">
+      <i class="bi bi-upload"></i>
+      <h6>Update Results</h6>
+      <p class="text-muted">Upload new semester results for fresh predictions</p>
+      <a href="#" class="fw-bold text-success nav-link" data-target="uploadResults">
+        Upload →
+      </a>
+    </div>
+  </div>
+
+  <div class="col-10 col-md-4">
+    <div class="card p-4 feature-card h-100">
+      <i class="bi bi-bullseye"></i>
+      <h6>View Prediction</h6>
+      <p class="text-muted">See detailed graduation outcome predictions</p>
+      <a href="#" class="fw-bold text-success nav-link" data-target="prediction">
+        Explore →
+      </a>
+    </div>
+  </div>
+
+  <div class="col-10 col-md-4">
+    <div class="card p-4 feature-card h-100">
+      <i class="bi bi-exclamation-triangle"></i>
+      <h6>Risk Assessment</h6>
+      <p class="text-muted">Check your academic risk factors and get support</p>
+      <a href="#" class="fw-bold text-success nav-link" data-target="riskAssessment">
+        Check Now →
+      </a>
+    </div>
+  </div>
+</div>
+
+
+      </section>
+
+    <!-- Upload Results Panel -->
+    <!-- Upload Results Panel -->
+<section id="uploadResults" class="content-panel">
+  <div class="card p-4">
+    <h4 class="fw-bold mb-3 text-success"><i class="bi bi-upload"></i> Upload Results</h4>
+    <p class="text-muted">Enter your semester GPA records manually to update predictions.</p>
+
+    <!-- Manual Entry Form -->
+    <form id="manualForm" class="row g-3">
+      <div class="col-md-6">
+        <label class="form-label fw-semibold">Semester</label>
+        <select class="form-select" id="semester" required>
+          <option value="">Select Semester</option>
+          <option>100L S1</option>
+          <option>100L S2</option>
+          <option>200L S1</option>
+          <option>200L S2</option>
+          <option>300L S1</option>
+          <option>300L S2</option>
+        </select>
+      </div>
+
+      <div class="col-md-6">
+        <label class="form-label fw-semibold">GPA</label>
+        <input type="number" step="0.01" min="0" max="5" class="form-control" id="gpa" placeholder="e.g. 4.25" required>
+      </div>
+
+      <div class="col-12 d-flex gap-2">
+        <button type="submit" class="btn btn-success px-4">
+          <i class="bi bi-plus-circle"></i> Add Record
+        </button>
+        <button type="button" id="clearBtn" class="btn btn-outline-secondary px-4">
+          <i class="bi bi-x-circle"></i> Clear
+        </button>
+      </div>
+    </form>
+
+    <!-- Preview Table -->
+    <div class="mt-4">
+      <h6 class="fw-bold mb-2">Preview Records</h6>
+      <div class="table-responsive">
+        <table class="table table-striped table-bordered align-middle">
+          <thead class="table-light">
+            <tr>
+              <th>Semester</th>
+              <th>GPA</th>
+              <th class="text-end">Action</th>
+            </tr>
+          </thead>
+          <tbody id="previewTable"></tbody>
+        </table>
+      </div>
+      <button id="submitBtn" class="btn btn-success mt-3 px-4">
+        <i class="bi bi-check-circle"></i> Submit All Records
+      </button>
+
+      <!-- Proceed Button -->
+      <button id="proceedBtn" class="btn btn-primary mt-3 px-4">
+        <i class="bi bi-arrow-right-circle"></i> Proceed
+      </button>
+    </div>
+  </div>
+</section>
+
+
+
+    <!-- Prediction Panel -->
+    <!-- Prediction Panel -->
+<!-- Prediction Panel -->
+<section id="prediction" class="content-panel">
+  <div class="card p-4">
+    <!-- Header -->
+    <h4 class="fw-bold mb-3 text-success">
+      <i class="bi bi-bar-chart"></i> Graduation Prediction
+    </h4>
+    <p class="text-muted">Machine learning analysis of your GPA records and academic trajectory.</p>
+
+    <!-- Summary Row -->
+    <div class="graduation-card d-flex justify-content-between mb-4">
+      <!-- Left Content -->
+      <div class="left-content">
+        <h2>Estimated<br>Graduation<br>Class</h2>
+        <div class="stats d-flex gap-3 mt-3">
+          <div class="stat-box text-center">
+            <span class="label d-block">OUTCOME</span>
+            <span class="value fw-bold fs-4" id="graduationOutcome">--</span>
+          </div>
+          <div class="stat-box text-center">
+            <span class="label d-block">CONFIDENCE</span>
+            <span class="value fw-bold fs-4" id="graduationConfidence">--%</span>
+          </div>
+        </div>
+      </div>
+
+      <!-- Right Card -->
+      <div class="cgpa-card text-center">
+        <span class="cgpa-label d-block fw-semibold">FINAL CGPA</span>
+        <span class="cgpa-value fw-bold fs-3 d-block" id="finalCgpa">--</span>
+        <span class="cgpa-note d-block">± <span id="cgpaMargin">--</span> ERROR MARGIN</span>
+      </div>
+    </div>
+
+    <!-- Probability Distribution Chart -->
+    <div class="mb-4">
+      <h5 class="fw-bold">Probability Distribution</h5>
+      <canvas id="predictionChart" style="max-height:300px;"></canvas>
+    </div>
+
+    <div class="row g-4">
+      <!-- Key Model Features -->
+      <div class="col-md-6">
+        <div class="card p-3 h-100">
+          <h5 class="fw-bold mb-3">Key Model Features</h5>
+          <div id="featuresContainer">
+            <!-- Progress bars will be injected dynamically -->
+          </div>
+        </div>
+      </div>
+
+      <!-- Path to First Class -->
+      <div class="col-md-6">
+        <div class="card p-3 h-100">
+          <h5 class="fw-bold mb-3">Path to First Class</h5>
+          <ul class="list-unstyled" id="pathList">
+            <!-- Steps will be injected dynamically -->
+          </ul>
+          <small class="text-muted d-block mt-2" id="pathNote">
+            <!-- Note will be injected dynamically -->
+          </small>
+        </div>
+      </div>
+    </div>
+
+    <!-- Disclaimer -->
+    <div class="alert alert-warning mt-4 mb-0" role="alert" style="font-size: 0.9rem;">
+      <strong>Disclaimer:</strong> This prediction is generated using machine learning based on historical student performance data. 
+      It serves as guidance for academic planning and should not be considered a guarantee of final outcomes.
+    </div>
+  </div>
+</section>
+
+
+
+
+
+    <!-- Risk Assessment Panel -->
+<section id="riskAssessment" class="content-panel">
+  <div class="risk-wrapper">
+
+    <!-- Main Status Card -->
+    <div id="riskCard" class="risk-status-card">
+      <span id="riskPill" class="risk-pill">--</span>
+
+      <h3 id="riskMessage" class="fw-bold mt-3">--</h3>
+      <p id="riskSummary" class="mb-4">--</p>
+
+      <div class="risk-score-row">
+        <span class="fw-semibold">Risk Score</span>
+        <span id="riskScoreText" class="score-text">-- / 100</span>
+      </div>
+
+      <div class="risk-progress">
+        <div id="riskScoreBar" class="risk-progress-bar" style="width:0%"></div>
+      </div>
+    </div>
+
+    <!-- Assessment Factors -->
+    <div class="card-section">
+      <h5 class="fw-bold mb-3">Assessment Factors</h5>
+      <div class="factor-grid">
+        <div class="factor-card">
+          <i class="bi bi-graph-up-arrow"></i>
+          <div>
+            <strong>GPA Trend</strong>
+            <p id="factorTrend">--</p>
+          </div>
+        </div>
+        <div class="factor-card">
+          <i class="bi bi-book"></i>
+          <div>
+            <strong>Core Course Performance</strong>
+            <p id="factorCore">--</p>
+          </div>
+        </div>
+        <div class="factor-card">
+          <i class="bi bi-check-circle"></i>
+          <div>
+            <strong>Failed Courses</strong>
+            <p id="factorFails">--</p>
+          </div>
+        </div>
+        <div class="factor-card">
+          <i class="bi bi-award"></i>
+          <div>
+            <strong>Credit Completion Rate</strong>
+            <p id="factorCredits">--</p>
+          </div>
+        </div>
+      </div>
+    </div>
+
+    <!-- Recommendations -->
+    <div class="card-section">
+      <h5 class="fw-bold mb-3">Personalized Recommendations</h5>
+      <div id="riskRecommendations">--</div>
+    </div>
+    <!-- Supportive Reminder --> <div class="risk-reminder"> <strong>Remember:</strong> This assessment is designed to support your success, not to judge. Every student's journey is unique, and we're here to help you achieve your academic goals. </div>
+  </div>
+</section>
+
+  </div>
+<!-- Loading Overlay -->
+<div id="loadingOverlay" class="d-none">
+  <div class="loading-card text-center">
+    <div class="spinner-grow text-success mb-4" role="status"></div>
+
+    <h4 class="fw-bold mb-2">Processing Your Results</h4>
+    <p id="loadingText" class="text-muted mb-4">
+      Crunching your GPA numbers...
+    </p>
+
+    <!-- Progress -->
+    <div class="progress mb-2" style="height: 10px;">
+      <div id="progressBar"
+           class="progress-bar progress-bar-striped progress-bar-animated bg-success"
+           style="width: 0%">
+      </div>
+    </div>
+
+    <small class="fw-semibold text-success">
+      <span id="progressPercent">0</span>% complete
+    </small>
+  </div>
+</div>
+
+ 
+
+
+<script>
+
+  const API_BASE = "http://gradpredict.runasp.net/api";
+
+// =========================
+// MOBILE SIDEBAR TOGGLE
+// =========================
+const menuToggle = document.getElementById("menuToggle");
+const sidebar = document.querySelector(".sidebar");
+
+if (menuToggle) {
+  menuToggle.addEventListener("click", () => {
+    sidebar.classList.toggle("show");
+  });
+}
+
+// Auto-close sidebar after navigation on mobile
+document.querySelectorAll(".sidebar .nav-link").forEach(link => {
+  link.addEventListener("click", () => {
+    if (window.innerWidth <= 768) {
+      sidebar.classList.remove("show");
+    }
+  });
+});
+
+ const proceedBtn = document.getElementById("proceedBtn");
+const overlay = document.getElementById("loadingOverlay");
+const loadingText = document.getElementById("loadingText");
+const progressBar = document.getElementById("progressBar");
+const progressPercent = document.getElementById("progressPercent");
+
+const messages = [
+  "Crunching your GPA numbers...",
+  "Analyzing academic trends...",
+  "Predicting graduation outcome...",
+  "Checking risk factors...",
+  "Finalizing results..."
+];
+
+proceedBtn.addEventListener("click", () => {
+  proceedBtn.disabled = true;
+
+  overlay.classList.remove("d-none");
+  overlay.classList.add("d-flex");
+
+  let msgIndex = 0;
+  let progress = 0;
+
+  const interval = setInterval(() => {
+    // Rotate message
+    loadingText.textContent = messages[msgIndex];
+    msgIndex = (msgIndex + 1) % messages.length;
+
+    // Increment progress
+    progress += 20;
+    progressBar.style.width = progress + "%";
+    progressPercent.textContent = progress;
+
+    if (progress >= 100) {
+      clearInterval(interval);
+
+      setTimeout(() => {
+        overlay.classList.add("d-none");
+
+        Swal.fire({
+          icon: "success",
+          title: "All Set 🎉",
+          text: "Your academic insights are ready.",
+          confirmButtonColor: "#16a34a"
+        }).then(() => {
+          window.location.href = "dashboard.html";
+        });
+
+      }, 600);
+    }
+
+  }, 1200);
+});
+
+
+  // Sidebar navigation click handling
+// Navigation click handling (sidebar + feature cards)
+// Map section IDs to friendly titles
+const sectionTitles = {
+  dashboard: "Dashboard",
+  uploadResults: "Upload Results",
+  prediction: "Prediction",
+  riskAssessment: "Risk Assessment"
+};
+
+document.querySelectorAll('.nav-link').forEach(link => {
+  link.addEventListener('click', e => {
+    e.preventDefault();
+    const target = link.dataset.target;
+
+    // Remove active from all nav-links
+    document.querySelectorAll('.nav-link').forEach(l => l.classList.remove('active'));
+    link.classList.add('active');
+
+    // Hide all panels
+    document.querySelectorAll('.content-panel').forEach(panel => panel.classList.remove('active'));
+
+    // Show target panel
+    document.getElementById(target).classList.add('active');
+
+    // ✅ Use mapped title instead of link text
+    document.getElementById('sectionTitle').textContent = sectionTitles[target] || "Dashboard";
+
+    // Also highlight the matching sidebar link
+    const sidebarLink = document.querySelector(`.sidebar .nav-link[data-target="${target}"]`);
+    if (sidebarLink) {
+      document.querySelectorAll('.sidebar .nav-link').forEach(l => l.classList.remove('active'));
+      sidebarLink.classList.add('active');
+    }
+  });
+});
+
+
+function getGraduationClass(predictedGpa) {
+  if (predictedGpa >= 4.5) return "First Class";
+  if (predictedGpa >= 3.5) return "Second Class Upper";
+  if (predictedGpa >= 2.5) return "Second Class Lower";
+  if (predictedGpa >= 1.5) return "Third Class";
+  return "Pass";
+}
+async function loadDashboard() {
+  const studentId = sessionStorage.getItem("studentId");
+  if (!studentId) {
+    Swal.fire({ icon: 'error', title: 'Not logged in', text: 'Please login first.' });
+    return;
+  }
+
+  try {
+    const response = await fetch(`${API_BASE}/Student/dashboard/${studentId}`);
+
+    if (!response.ok) {
+      Swal.fire({ icon: 'error', title: 'Error', text: 'Failed to load dashboard data.' });
+      return;
+    }
+
+    const data = await response.json();
+
+    // ✅ New user check
+    if (!data.gpaRecords || data.gpaRecords.length === 0) {
+      Swal.fire({
+        icon: 'info',
+        title: 'No Results Yet',
+        text: 'Welcome! Please upload your first semester results to see predictions.'
+      });
+      return;
+    }
+
+    // Prediction API
+    const targetLevel = 400;
+    const predictionResponse = await fetch(`${API_BASE}/Prediction/predict/${targetLevel}/${studentId}`, {
+      method: "POST"
+    });
+
+    if (predictionResponse.ok) {
+      const predictionData = await predictionResponse.json();
+      if (predictionData.predictedGpa) {
+        const gradClass = getGraduationClass(predictionData.predictedGpa);
+        document.getElementById("graduationClass").innerText = gradClass;
+      }
+    }
+
+    // Existing user with results
+    document.getElementById("studentName").innerText = "Welcome, " + data.studentName;
+    document.getElementById("cgpa").innerText = parseFloat(data.cgpa).toFixed(2);
+    document.getElementById("riskLevel").innerText = data.risk;
+    document.getElementById("trend").innerText = data.trend;
+
+    new Chart(document.getElementById("gpaChart"), {
+      type: 'line',
+      data: {
+        labels: ["100L S1","100L S2","200L S1","200L S2","300L S1","300L S2"],
+        datasets: [{
+          label: "GPA",
+          data: data.gpaRecords,
+          borderColor: "#16a34a",
+          backgroundColor: "rgba(22,163,74,0.2)",
+          fill: true,
+          tension: 0.3
+        }]
+      }
+    });
+
+  } catch (err) {
+    console.error(err);
+    Swal.fire({ icon: 'error', title: 'Connection Error', text: 'Unable to connect to server.' });
+  }
+}
+loadDashboard();
+
+  const manualForm = document.getElementById("manualForm");
+  const previewTable = document.getElementById("previewTable");
+  const submitBtn = document.getElementById("submitBtn");
+  const clearBtn = document.getElementById("clearBtn");
+
+  let records = [];
+
+  // Handle manual form submission
+  manualForm.addEventListener("submit", (e) => {
+    e.preventDefault();
+
+    const semesterValue = document.getElementById("semester").value; // e.g. "300L S1"
+    const gpaValue = document.getElementById("gpa").value;
+
+    if (!semesterValue) {
+      Swal.fire({ icon: 'error', title: 'Invalid Semester', text: 'Please select a semester.' });
+      return;
+    }
+
+    // Split semester string into level and semester
+    const [levelStr, semStr] = semesterValue.split(" "); // ["300L", "S1"]
+    const level = parseInt(levelStr); // 300
+
+    // Map S1/S2 to First/Second
+    let semester;
+    if (semStr === "S1") semester = "First";
+    else if (semStr === "S2") semester = "Second";
+    else semester = semStr; // fallback
+
+    if (isNaN(level)) {
+      Swal.fire({ icon: 'error', title: 'Invalid Level', text: 'Semester format is not valid.' });
+      return;
+    }
+
+    const gpa = parseFloat(gpaValue);
+    if (isNaN(gpa) || gpa < 0 || gpa > 5) {
+      Swal.fire({ icon: 'error', title: 'Invalid GPA', text: 'Enter a GPA between 0 and 5.' });
+      return;
+    }
+
+    // Add record to array
+    records.push({ level, semester, gpa });
+
+    // Update preview table
+    const row = document.createElement("tr");
+    row.innerHTML = `
+      <td>${semesterValue}</td>
+      <td>${gpa.toFixed(2)}</td>
+      <td class="text-end">
+        <button class="btn btn-sm btn-danger removeBtn">Remove</button>
+      </td>
+    `;
+    previewTable.appendChild(row);
+
+    // Handle remove button
+    row.querySelector(".removeBtn").addEventListener("click", () => {
+      records = records.filter(r => !(r.level === level && r.semester === semester && r.gpa === gpa));
+      row.remove();
+    });
+
+    manualForm.reset();
+  });
+
+  // Clear all records
+  clearBtn.addEventListener("click", () => {
+    records = [];
+    previewTable.innerHTML = "";
+  });
+
+  // Submit all records
+  submitBtn.addEventListener("click", async () => {
+    if (records.length === 0) {
+      Swal.fire({ icon: 'info', title: 'No Records', text: 'Add at least one GPA record.' });
+      return;
+    }
+
+    const studentId = parseInt(sessionStorage.getItem("studentId"));
+    if (!studentId) {
+      Swal.fire({ icon: 'error', title: 'Not logged in', text: 'Please login first.' });
+      return;
+    }
+
+    // Transform records into DTOs
+    const dtoRecords = records.map(r => ({
+      studentId: studentId,
+      level: r.level,
+      semester: r.semester,
+      gpa: r.gpa
+    }));
+
+    try {
+      const response = await fetch(`${API_BASE}/Gpa/add`, {
+        method: "POST",
+        headers: { "Content-Type": "application/json" },
+        body: JSON.stringify(dtoRecords)
+      });
+
+      const text = await response.text();
+      console.log("Server response:", text);
+
+      if (response.ok) {
+        Swal.fire({ icon: 'success', title: 'Submitted', text: 'Results uploaded successfully.', confirmButtonColor: '#16a34a' });
+        records = [];
+        previewTable.innerHTML = "";
+      } else {
+        Swal.fire({ icon: 'error', title: 'Error', text: text || 'Failed to submit results.' });
+      }
+    } catch (err) {
+      console.error(err);
+      Swal.fire({ icon: 'error', title: 'Connection Error', text: 'Unable to connect to server.' });
+    }
+  });
+
+
+
+// Example Chart.js setup for prediction distribution
+
+
+let predictionChartInstance = null; // track chart instance
+
+function getFeaturesByGpa(gpa) {
+  if (gpa >= 4.5) {
+    return [
+      { label: "Core Course Mastery", weight: 40, note: "Excellent performance in core courses drives success." },
+      { label: "Upward Trajectory", weight: 25, note: "Strong upward trend reinforces First Class potential." },
+      { label: "GPA Consistency", weight: 20, note: "Consistent high GPAs across semesters." },
+      { label: "Credit Load Balance", weight: 10, note: "Managed heavy course loads effectively." },
+      { label: "Elective Performance", weight: 5, note: "Electives add polish to the record." }
+    ];
+  } else if (gpa >= 3.5) {
+    return [
+      { label: "GPA Consistency", weight: 35, note: "Stable GPAs suggest reliable Upper Second outcome." },
+      { label: "Core Course Mastery", weight: 25, note: "Solid foundation in core courses." },
+      { label: "Upward Trajectory", weight: 20, note: "Improving grades show momentum." },
+      { label: "Credit Load Balance", weight: 12, note: "Course load handled well." },
+      { label: "Elective Performance", weight: 8, note: "Electives contribute positively." }
+    ];
+  } else if (gpa >= 2.5) {
+    return [
+      { label: "Core Course Mastery", weight: 30, note: "Mixed performance in core courses." },
+      { label: "GPA Consistency", weight: 25, note: "Some fluctuations across semesters." },
+      { label: "Upward Trajectory", weight: 20, note: "Recent improvements are encouraging." },
+      { label: "Credit Load Balance", weight: 15, note: "Course load balance needs attention." },
+      { label: "Elective Performance", weight: 10, note: "Electives impact overall GPA." }
+    ];
+  } else {
+    return [
+      { label: "Core Course Mastery", weight: 40, note: "Weak performance in core courses is a risk." },
+      { label: "GPA Consistency", weight: 25, note: "Significant GPA fluctuations." },
+      { label: "Upward Trajectory", weight: 15, note: "Trajectory needs urgent improvement." },
+      { label: "Credit Load Balance", weight: 10, note: "Course load management is challenging." },
+      { label: "Elective Performance", weight: 10, note: "Electives not contributing enough." }
+    ];
+  }
+}
+
+function getPathStepsByGpa(gpa) {
+  if (gpa >= 4.5) {
+    return {
+      steps: [
+        "Maintain current GPA above 4.5.",
+        "Continue excelling in core courses.",
+        "Keep electives strong to secure distinction."
+      ],
+      note: "You are already on track for First Class. Sustaining performance keeps probability above 90%."
+    };
+  } else if (gpa >= 3.5) {
+    return {
+      steps: [
+        "Raise GPA to at least 4.25 in next two semesters.",
+        "Focus on A grades in core courses.",
+        "Avoid GPA dips in electives."
+      ],
+      note: "Achieving these targets increases First Class probability to ~68%."
+    };
+  } else if (gpa >= 2.5) {
+    return {
+      steps: [
+        "Target GPA above 3.8 in upcoming semesters.",
+        "Strengthen performance in core courses.",
+        "Reduce failed or low-grade electives."
+      ],
+      note: "Improvement here could lift you into Upper Second territory, with First Class possible if momentum continues."
+    };
+  } else {
+    return {
+      steps: [
+        "Focus on passing all courses consistently.",
+        "Seek academic support for core subjects.",
+        "Gradually raise GPA above 3.0."
+      ],
+      note: "First Class is unlikely from current trajectory, but steady improvement can secure graduation."
+    };
+  }
+}
+
+async function loadPrediction(targetLevel) {
+  try {
+    const studentId = sessionStorage.getItem("studentId");
+    if (!studentId) {
+      console.error("No studentId found in sessionStorage");
+      return;
+    }
+
+    const response = await fetch(`${API_BASE}/prediction/predict/${targetLevel}/${studentId}`, {
+      method: 'POST'
+    });
+    const data = await response.json();
+
+    // Graduation class mapping
+    function mapGraduationClass(gpa) {
+      if (gpa >= 4.5) return "First Class";
+      if (gpa >= 3.5) return "2:1";
+      if (gpa >= 2.5) return "2:2";
+      if (gpa >= 2.0) return "Third Class";
+      return "Fail";
+    }
+
+    function confidenceMessage(gpa) {
+      if (gpa >= 4.5) return "95%";
+      if (gpa >= 3.5) return "92%";
+      if (gpa >= 2.5) return "85%";
+      if (gpa >= 2.0) return "75%";
+      return "60%";
+    }
+
+    // Update summary row
+    document.getElementById('graduationOutcome').textContent = mapGraduationClass(data.predictedGpa);
+    document.getElementById('graduationConfidence').textContent = confidenceMessage(data.predictedGpa);
+    document.getElementById('finalCgpa').textContent = data.predictedGpa.toFixed(2);
+    document.getElementById('cgpaMargin').textContent = "0.05";
+
+    // Render probability chart (DOUGHNUT)
+    const ctx = document.getElementById('predictionChart').getContext('2d');
+    const labels = ["First Class", "2:1", "2:2", "Third Class", "Fail"];
+    const probabilities = [
+      data.predictedGpa >= 4.5 ? 70 : 10,
+      data.predictedGpa >= 3.5 && data.predictedGpa < 4.5 ? 60 : 20,
+      data.predictedGpa >= 2.5 && data.predictedGpa < 3.5 ? 50 : 10,
+      data.predictedGpa >= 2.0 && data.predictedGpa < 2.5 ? 40 : 5,
+      data.predictedGpa < 2.0 ? 80 : 5
+    ];
+
+    if (predictionChartInstance) {
+      predictionChartInstance.destroy(); // clear old chart
+    }
+
+    predictionChartInstance = new Chart(ctx, {
+      type: 'doughnut',
+      data: {
+        labels,
+        datasets: [{
+          data: probabilities,
+          backgroundColor: ["#16a34a","#4ade80","#facc15","#f87171","#9ca3af"]
+        }]
+      },
+      options: {
+        responsive: true,
+        plugins: { legend: { position: 'bottom' } }
+      }
+    });
+
+    // Key Model Features
+const features = getFeaturesByGpa(data.predictedGpa);
+const featuresContainer = document.getElementById('featuresContainer');
+featuresContainer.innerHTML = features.map(f => `
+  <div class="mb-3">
+    <label class="fw-semibold">${f.label} (${f.weight}%)</label>
+    <div class="progress" style="height: 8px;">
+      <div class="progress-bar bg-success" style="width: ${f.weight}%;"></div>
+    </div>
+    <small class="text-muted">${f.note}</small>
+  </div>
+`).join('');
+
+// Path to First Class
+const path = getPathStepsByGpa(data.predictedGpa);
+const pathList = document.getElementById('pathList');
+pathList.innerHTML = path.steps.map((step, i) => `
+  <li class="d-flex align-items-start mb-3">
+    <span class="rounded-circle border border-success text-success fw-bold me-3 d-flex align-items-center justify-content-center"
+          style="width: 32px; height: 32px;">${i+1}</span>
+    <span>${step}</span>
+  </li>
+`).join('');
+document.getElementById('pathNote').textContent = path.note;
+
+
+  } catch (err) {
+    console.error("Prediction fetch failed:", err);
+  }
+}
+
+
+// Run on page load
+document.addEventListener('DOMContentLoaded', () => {
+  loadPrediction(400);
+});
+
+// --- Trend Calculation ---
+// --- Trend Calculation ---
+function calculateTrend(gpaRecords) {
+  if (!gpaRecords || gpaRecords.length < 2) {
+    return "Not enough data to determine trend";
+  }
+  const last = gpaRecords[gpaRecords.length - 1];
+  const prev = gpaRecords[gpaRecords.length - 2];
+  if (last > prev + 0.05) return "Your GPA is steadily improving";
+  if (last < prev - 0.05) return "Your GPA is declining";
+  return "Your GPA is stable";
+}
+
+// --- Risk Assessment by GPA ---
+function getRiskAssessmentByGpa(predictedGpa, gpaRecords) {
+  const trend = calculateTrend(gpaRecords);
+  if (predictedGpa >= 4.5) {
+    return {
+      pill: "Very Low Risk",
+      message: "You're Doing Great!",
+      summary: "Strong consistency and improvement with no significant risk factors detected.",
+      riskScore: 15,
+      factors: {
+        trend,
+        core: "Strong performance in major requirements",
+        fails: "No failed courses detected",
+        credits: "On track with required credits"
+      },
+      recommendations: [
+        { title: "Keep Up the Momentum", type: "maintain", note: "Continue with your current study habits." },
+        { title: "Strengthen General Studies", type: "opportunity", note: "Improving general studies could further boost your CGPA." },
+        { title: "Maintain Regular Study Schedule", type: "maintain", note: "Your upward trend suggests effective time management." }
+      ],
+      theme: "success"
+    };
+  } else if (predictedGpa >= 3.5) {
+    return {
+      pill: "Low Risk",
+      message: "Solid Performance!",
+      summary: "You’re on track for a strong degree outcome, but there’s room to push higher.",
+      riskScore: 35,
+      factors: {
+        trend,
+        core: "Good performance in core courses",
+        fails: "Few or no failed courses",
+        credits: "Credit completion is on track"
+      },
+      recommendations: [
+        { title: "Aim Higher in Core Courses", type: "opportunity", note: "Focus on A grades in core subjects." },
+        { title: "Balance Workload", type: "maintain", note: "Keep managing your credit load effectively." },
+        { title: "Stay Consistent", type: "maintain", note: "Avoid GPA dips in electives." }
+      ],
+      theme: "info"
+    };
+  } else if (predictedGpa >= 2.5) {
+    return {
+      pill: "Moderate Risk",
+      message: "Keep Pushing!",
+      summary: "Your GPA is acceptable but needs improvement to reduce risk.",
+      riskScore: 55,
+      factors: {
+        trend,
+        core: "Mixed performance in core courses",
+        fails: "Some failed courses detected",
+        credits: "Credit completion slightly behind"
+      },
+      recommendations: [
+        { title: "Improve Core Course Grades", type: "critical", note: "Strengthen performance in major requirements." },
+        { title: "Seek Academic Support", type: "opportunity", note: "Use tutorials and advisors to improve weak areas." },
+        { title: "Raise GPA Trajectory", type: "maintain", note: "Target GPA above 3.5 in upcoming semesters." }
+      ],
+      theme: "warning"
+    };
+  } else {
+    return {
+      pill: "High Risk",
+      message: "Urgent Attention Needed",
+      summary: "Your GPA is below safe thresholds. Immediate action is required to avoid academic risk.",
+      riskScore: 80,
+      factors: {
+        trend,
+        core: "Weak performance in core courses",
+        fails: "Multiple failed courses detected",
+        credits: "Credit completion behind schedule"
+      },
+      recommendations: [
+        { title: "Seek Immediate Advising", type: "critical", note: "Meet with academic advisors urgently." },
+        { title: "Reduce Course Load", type: "opportunity", note: "Focus on fewer courses to improve grades." },
+        { title: "Attend Tutorials", type: "critical", note: "Get extra help in weak subjects." }
+      ],
+      theme: "danger"
+    };
+  }
+}
+
+// --- Load Risk Assessment ---
+async function loadRiskAssessment() {
+  try {
+    const studentId = sessionStorage.getItem("studentId");
+    if (!studentId) return;
+
+    // 1️⃣ Get GPA records from dashboard
+    const dashResponse = await fetch(`${API_BASE}/Student/dashboard/${studentId}`);
+    const dashboard = await dashResponse.json();
+
+    // 2️⃣ Get predicted GPA from prediction endpoint
+    // targetLevel could be "graduation" or whatever your backend expects
+    const targetLevel = 400; 
+    const predResponse = await fetch(`${API_BASE}/Prediction/predict/${targetLevel}/${studentId}`, {
+      method: "POST"
+    });
+    const prediction = await predResponse.json();
+
+    // 3️⃣ Use predicted GPA for risk assessment
+    const predictedGpa = prediction.predictedGpa || 0;
+    const gpaRecords = dashboard.gpaRecords || [];
+
+    const risk = getRiskAssessmentByGpa(predictedGpa, gpaRecords);
+
+    // 4️⃣ Update DOM
+    document.getElementById('riskPill').textContent = risk.pill;
+    document.getElementById('riskMessage').textContent = risk.message;
+    document.getElementById('riskSummary').textContent = risk.summary;
+    document.getElementById('riskScoreBar').style.width = risk.riskScore + "%";
+    document.getElementById('riskScoreText').textContent = risk.riskScore + " / 100";
+
+    document.getElementById('factorTrend').textContent = risk.factors.trend;
+    document.getElementById('factorCore').textContent = risk.factors.core;
+    document.getElementById('factorFails').textContent = risk.factors.fails;
+    document.getElementById('factorCredits').textContent = risk.factors.credits;
+
+    const recList = document.getElementById('riskRecommendations');
+    recList.innerHTML = risk.recommendations.map(r => `
+      <div class="recommend-card">
+        <span class="tag ${r.type}">${r.type.charAt(0).toUpperCase() + r.type.slice(1)}</span>
+        <h6 class="fw-semibold">${r.title}</h6>
+        <p>${r.note}</p>
+      </div>
+    `).join('');
+
+  } catch (err) {
+    console.error("Risk assessment fetch failed:", err);
+  }
+}
+
+document.addEventListener('DOMContentLoaded', loadRiskAssessment);
+
+document.getElementById("logoutBtn").addEventListener("click", e => {
+  e.preventDefault();
+  sessionStorage.clear();
+  window.location.href = "loginandsignup.html";
+});
+
+
+</script>
+</body>
+</html>
